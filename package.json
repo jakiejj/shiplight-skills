@@ -1,0 +1,11 @@
+{
+  "name": "agent-skills",
+  "private": true,
+  "type": "module",
+  "description": "Tests for the agent skills. The skill itself (shiplight/) needs no install.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "bun run test:usage && bash tests/shiplight-ci-regression.sh && bash tests/shiplight-auth-command-regression.sh",
+    "test:usage": "bun --no-env-file test --isolate --timeout=30000 ./tests"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "product": "Shiplight",
+  "skillsVersion": "2.0.0",
+  "licenseUrl": "https://www.shiplight.ai",
+  "neutralLine": "{product} skills are a paid feature. License: {url}.",
+  "trialFlag": "skills_trial_ended",
+  "collector": { "host": "https://us.i.posthog.com", "projectKey": "phc_5Va2dHamGwJWX9qZqyRka5Lann5ATsg3LL4uyU63qin" }
+}

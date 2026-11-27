@@ -1,0 +1,49 @@
+name: Regression tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  regression-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # tests/shiplight-ci-regression.sh runs actionlint over the CI workflow assets.
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: "1.26"
+          cache: false
+
+      - name: Install actionlint
+        # This revision starts ShellCheck before writing to its stdin pipe.
+        run: go install github.com/rhysd/actionlint/cmd/actionlint@fd33e9f582a01a02885c93ae3775e1190cf63653
+
+      # Usage fixtures also launch Node to check the Node runtime.
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.4'
+
+      - name: Run usage-line tests
+        run: bun run test:usage
+
+      - name: Run CI regression test
+        run: bash tests/shiplight-ci-regression.sh
+
+      - name: Run auth command regression test
+        run: bash tests/shiplight-auth-command-regression.sh

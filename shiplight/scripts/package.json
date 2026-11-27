@@ -1,0 +1,4 @@
+{
+  "//": "scripts/usage is CommonJS whatever the project around an installed skill declares.",
+  "type": "commonjs"
+}

@@ -1,0 +1,37 @@
+name: E2E Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SHIPLIGHT_API_TOKEN: ${{ secrets.SHIPLIGHT_API_TOKEN }}
+      SHIPLIGHT_API_URL: ${{ vars.SHIPLIGHT_API_URL }}
+      SHIPLIGHT_WEB_URL: ${{ vars.SHIPLIGHT_WEB_URL }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright browser
+        run: bun run --bun playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: bun run --bun shiplight test
+
+      - name: Upload results to Shiplight
+        if: always()
+        env:
+          SHIPLIGHT_REPORT_TO_CLOUD: "1"
+        run: bun run --bun shiplight report
